@@ -1,0 +1,421 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | ISFAMB Beauty</title>
+
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* ===== CHECKOUT STYLE ===== */
+body {
+    font-family: Arial, sans-serif;
+    background: #f5f5f5;
+    margin: 0;
+}
+
+/* Container checkout */
+.checkout-container {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 40px;
+    padding: 40px 8%;
+}
+
+/* Section boxes */
+.section-box {
+    background: #fff;
+    padding: 25px;
+    border-radius: 10px;
+    margin-bottom: 25px;
+}
+
+input, select {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+}
+
+.pay-btn {
+    width: 100%;
+    background: #000;
+    color: #fff;
+    padding: 15px;
+    border-radius: 8px;
+    border: none;
+    font-size: 16px;
+}
+
+.order-item {
+    display: flex;
+    gap: 15px;
+}
+
+.order-item img {
+    width: 70px;
+    border-radius: 8px;
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+/* Checkout payment section */
+.checkout-payment {
+  border: 1px solid #ddd;
+  padding: 20px;
+  max-width: 500px;
+  margin: 20px 0;
+  font-family: Arial, sans-serif;
+  background-color: #f9f9f9;
+  border-radius: 8px;
+}
+
+.checkout-payment h2 {
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.checkout-payment p {
+  font-size: 14px;
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.payment-methods {
+  margin-bottom: 20px;
+}
+
+.payment-option {
+  display: block;
+  border: 1px solid #ccc;
+  padding: 12px;
+  margin-bottom: 10px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: 0.3s;
+  background-color: #fff;
+}
+
+.payment-option:hover {
+  border-color: #007bff;
+}
+
+.payment-option input[type="radio"] {
+  margin-right: 10px;
+}
+
+.payment-option .title {
+  font-weight: bold;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.payment-option .description {
+  font-size: 13px;
+  color: #666;
+}
+
+.payment-option .info {
+  font-size: 12px;
+  color: #888;
+}
+
+.billing-address {
+  border-top: 1px solid #ddd;
+  padding-top: 15px;
+}
+
+.billing-address h3 {
+  font-size: 16px;
+  margin-bottom: 10px;
+}
+
+.billing-address label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.pay-now-btn {
+  display: inline-block;
+  background-color: #efaee5;
+  color: #fff;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+
+.pay-now-btn:hover {
+  background-color: #b30083;
+}
+.payment-methods {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.payment-option {
+  display: flex;
+  align-items: flex-start;
+  border: 1px solid #ccc;
+  padding: 15px;
+  border-radius: 8px;
+  background-color: #fff;
+  cursor: pointer;
+  transition: border 0.3s, box-shadow 0.3s;
+}
+
+.payment-option:hover {
+  border-color: #007bff;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.payment-option input[type="radio"] {
+  margin-top: 5px;
+  margin-right: 15px;
+}
+
+.payment-option .icon {
+  font-size: 24px;
+  color: #007bff;
+  margin-right: 15px;
+  min-width: 30px;
+  text-align: center;
+}
+
+.payment-option .payment-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.payment-option .title {
+  font-weight: bold;
+  font-size: 16px;
+  margin-bottom: 4px;
+}
+
+.payment-option .description, 
+.payment-option .info {
+  font-size: 13px;
+  color: #555;
+}
+.billing-address {
+  border-top: 1px solid #ddd;
+  padding-top: 15px;
+}
+
+.billing-address h3 {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+/* Chaque option */
+.billing-option {
+  display: flex;
+  align-items: center;
+  margin-bottom: 10px;
+  gap: 10px; /* espace entre checkbox et texte */
+}
+
+.billing-option input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.billing-option label {
+  font-size: 14px;
+  cursor: pointer;
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- ===== TOP BANNER ===== -->
+<div class="top-banner">
+    <p>FREE SHIPPING ON ORDERS OVER 75$ </p>
+    <p>FREE SHIPPING ON ORDERS OVER 75$ </p>
+    <p>FREE SHIPPING ON ORDERS OVER 75$ </p>
+</div>
+
+<!-- ===== HEADER ===== -->
+<section id="header">
+  <div>
+    <ul class="left">
+      <li><a href="index.html" class="active">HOME</a></li>
+      <li><a href="shopall.html">SHOP ALL</a></li>
+      <li><a href="story.html">STORY</a></li>
+    </ul>
+  </div>
+  <div class="logo">ISFAMB</div>
+  <div>
+    <ul class="right">
+      <li class="language-dropdown">
+        <a href="#" class="lang-icon"><i class="fas fa-globe"></i></a>
+        <ul class="lang-menu">
+          <li><a href="en/index.html">English</a></li>
+          <li><a href="ar/index.html">العربية</a></li>
+        </ul>
+      </li>
+      <li><a id="searchIcon"><i class="fas fa-search"></i></a></li>
+      <li><a href="login.html"><i class="fas fa-user"></i></a></li>
+      <li><a href="#" id="cartIcon"><i class="fas fa-shopping-cart"></i></a></li>
+    </ul>
+  </div>
+  <li style="position: relative;">
+    <a href="#" id="cartIcon">
+      <span id="cartCount">0</span>
+    </a>
+  </li>
+</section>
+
+<!-- ===== CHECKOUT ===== -->
+<div class="checkout-container">
+
+  <!-- LEFT: Contact, Delivery, Payment -->
+  <div>
+    <div class="section-box">
+        <h2>Contact</h2>
+        <input type="email" value="abderrahimechrak@gmail.com">
+    </div>
+
+    <div class="section-box">
+        <h2>Delivery</h2>
+        <input type="text" placeholder="First name">
+        <input type="text" placeholder="Last name">
+        <input type="text" placeholder="Address">
+        <input type="text" placeholder="City">
+        <input type="tel" placeholder="Phone">
+    </div>
+
+    <!-- Payment section -->
+    <div class="checkout-payment">
+      <h2>Payment</h2>
+      <p>All transactions are secure and encrypted.</p>
+
+      <div class="payment-methods">
+  <!-- MontyPay Gateway -->
+  <label class="payment-option">
+    <input type="radio" name="payment" value="montypay" checked>
+    <span class="icon"><i class="fas fa-wallet"></i></span>
+    <div class="payment-text">
+      <span class="title">MontyPay Payment Gateway</span>
+      <span class="description">visamasterbri +7</span>
+      <span class="info">After clicking “Pay now”, you will be redirected to MontyPay Payment Gateway to complete your purchase securely.</span>
+    </div>
+  </label>
+
+  <!-- Cash on Delivery -->
+  <label class="payment-option">
+    <input type="radio" name="payment" value="cod">
+    <span class="icon"><i class="fas fa-money-bill-wave"></i></span>
+    <div class="payment-text">
+      <span class="title">Cash on Delivery (COD)</span>
+      <span class="info">Pay when your order is delivered.</span>
+    </div>
+  </label>
+</div>
+
+
+     <div class="billing-address">
+  <h3>Billing address</h3>
+
+  <div class="billing-option">
+    <input type="checkbox" name="same_as_shipping" id="same_shipping" checked>
+    <label for="same_shipping">Same as shipping address</label>
+  </div>
+
+  <div class="billing-option">
+    <input type="checkbox" name="different_billing" id="different_billing">
+    <label for="different_billing">Use a different billing address</label>
+  </div>
+</div>
+
+
+      <a href="thank_you.html" class="pay-now-btn">
+  <i class="fas fa-lock"></i> Pay Now
+</a>
+
+    </div>
+  </div>
+
+  <!-- RIGHT: Order Summary -->
+  <div>
+    <div class="section-box">
+        <h2>Order Summary</h2>
+        <div class="order-item">
+            <img src="téléchargement (29).jpeg" alt="Product">
+            <div>
+                <strong>body scrub </strong><br>
+                Qty: 1<br>
+                dt 69.00
+            </div>
+        </div>
+        <hr>
+        <div class="summary-line">
+            <span>Total</span>
+            <strong>dt 74.00</strong>
+        </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ===== FOOTER ===== -->
+<section class="newsletter">
+    <h2>SIGN UP FOR UPDATES AND LATEST DROPS</h2>
+    <p>Plus be the first to know about new products launches, giveaways, and events. Unsubscribe anytime.</p>
+
+    <form class="newsletter-form">
+        <span class="icon-left"><i class="fa fa-envelope"></i> </span>
+        <input type="email" placeholder="Your email" required>
+        <button type="submit" class="send-btn">→</button>
+    </form>
+</section>
+
+<footer class="section-p1"> 
+    <div class="col">
+        <img src="F (1).png" width="200" height="200">
+        <p>hello@isfambbeauty.com</p>
+        <div class="icon">
+            <i class="fab fa-instagram"></i> |         
+            <i class="fab fa-tiktok"></i>        
+        </div>
+    </div>
+    <div class="col">
+        <h4>about</h4>
+        <a href="#">about us</a>
+        <a href="#">delivery information</a>
+        <a href="#">privacy policy</a>
+        <a href="#">terms and conditions</a>
+        <a href="#">contact us</a>
+    </div>
+    <div class="col">
+        <h4>my account</h4>
+        <a href="#">sign in</a>
+        <a href="#">view cart</a>
+        <a href="#">my wishlist</a>
+        <a href="#">track my order</a>
+        <a href="#">help</a>
+        <a href="#" class="back-to-top">⬆</a>
+    </div>
+    <div class="footer-bottom">
+        <p>Copyright © 2025 - Isfamb Beauty And Cosmetics</p>
+        <a href="#" class="scroll-top">↑</a>
+    </div>
+</footer>
+
+</body>
+</html>

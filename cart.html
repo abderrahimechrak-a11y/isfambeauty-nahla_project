@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Votre Panier</title>
+    <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        body {
+            
+        }
+      
+        .item {
+            border: 1px solid #ddd;
+            padding: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+        img {
+            width: 80px;
+            border-radius: 8px;
+        }
+          /* Conteneur du compteur */
+        .quantity-control {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 10px;
+        }
+        .quantity-control a {
+            padding: 5px 12px;
+            font-size: 16px;
+            border: 1px solid #ddd;
+            background-color: #f0f0f0;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .quantity-control a:hover {
+            background-color: #e91e63;
+            color: #fff;
+            border-color: #e91e63;
+        }
+        .quantity-control span {
+            min-width: 25px;
+            text-align: center;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        .total {
+            margin-top: 20px;
+            font-size: 22px;
+            font-weight: bold;
+        }
+        .checkout-box {
+    border: 1px solid #ddd;
+    padding: 20px;
+    max-width: 400px;
+    margin-top: 25px;
+    background: #fafafa;
+    border-radius: 8px;
+}
+
+.free-shipping {
+    color: #e91e63;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.estimated {
+    display: flex;
+    justify-content: space-between;
+    font-size: 18px;
+    margin: 10px 0;
+}
+
+.checkout-info {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 10px;
+}
+
+.order-note {
+    width: 100%;
+    min-height: 70px;
+    margin-bottom: 15px;
+    padding: 8px;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+.checkout-btn {
+    width: 100%;
+    background: #000;
+    color: #fff;
+    padding: 14px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    border-radius: 6px;
+}
+
+.checkout-btn i {
+    margin-right: 8px;
+}
+
+.checkout-btn:hover {
+    background: #e91e63;
+}
+
+.payment-icons i {
+    font-size: 28px;
+    margin-right: 10px;
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- Top Banner -->
+    <div class="top-banner">
+        <p>FREE SHIPPING ON ORDERS OVER 75$</p>
+        <p>FREE SHIPPING ON ORDERS OVER 75$</p>
+        <p>FREE SHIPPING ON ORDERS OVER 75$</p>
+        <p>FREE SHIPPING ON ORDERS OVER 75$</p>
+    </div>
+
+    <!-- Header -->
+    <section id="header">
+        <div>
+            <ul class="left">
+                <li><a href="index.html" class="active">HOME</a></li>
+                <li><a href="shopall.html">SHOP ALL</a></li>
+                <li><a href="story.html">STORY</a></li>
+            </ul>
+        </div>
+        <div class="logo">ISFAMB</div>
+        <div>
+            <ul class="right">
+                <li class="language-dropdown">
+                    <a href="#" class="lang-icon"><i class="fas fa-globe"></i></a>
+                    <ul class="lang-menu">
+                        <li><a href="en/index.html">English</a></li>
+                        <li><a href="ar/index.html">العربية</a></li>
+                    </ul>
+                </li>
+                <li><a id="searchIcon"><i class="fas fa-search"></i></a></li>
+                <li><a href="login.html"><i class="fas fa-user"></i></a></li>
+              
+            </ul>
+        </div>
+    </section>
+
+    <!-- Search Bar -->
+    <div id="searchBar" class="search-bar">
+        <p class="search-title">What are you looking for?</p>
+        <div class="search-input-box">
+            <i class="fas fa-search search-input-icon"></i>
+            <input type="text" id="searchInput" placeholder="Search product..." />
+        </div>
+        <ul id="searchResults" class="search-results"></ul>
+    </div>
+
+    <!-- Cart Section -->
+    <h1>YOUR CART</h1>
+    <div id="cart-items"></div>
+    <p class="total" id="total"></p>
+    <!-- CHECKOUT BOX -->
+<div class="checkout-box">
+
+    <p class="free-shipping" id="freeShippingMsg">
+        Spend $75.00 more and get free shipping!
+    </p>
+
+    <p class="estimated">
+        <strong>Estimated total</strong>
+        <span id="estimatedTotal">$0.00 USD</span>
+    </p>
+
+    <p class="checkout-info">
+        Taxes, Discounts and shipping calculated at checkout
+    </p>
+
+    <label class="order-note-label">Order note</label>
+    <textarea class="order-note" placeholder="Add a note to your order"></textarea>
+
+   <a href="checkout.html" class="checkout-btn">
+    <i class="fas fa-lock"></i>
+    Check out
+</a>
+
+
+    <p class="payment-title">We accept</p>
+    <div class="payment-icons">
+        <i class="fab fa-cc-visa"></i>
+        <i class="fab fa-cc-mastercard"></i>
+        <i class="fab fa-cc-paypal"></i>
+        <i class="fab fa-cc-amex"></i>
+    </div>
+
+</div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+let container = document.getElementById("cart-items");
+let totalElement = document.getElementById("total");
+
+// Fonction pour afficher le panier
+function renderCart() {
+    if (cart.length === 0) {
+        container.innerHTML = "<p>Le panier est vide.</p>";
+        totalElement.textContent = "";
+        return;
+    }
+
+    let total = 0;
+    container.innerHTML = cart.map((product, index) => {
+        total += product.price * product.quantity;
+        return `
+            <div class="item">
+                <img src="${product.image}" alt="${product.name}">
+                <div>
+                    <h3>${product.name}</h3>
+                    <p>Prix : ${product.price} TND</p>
+                    <div class="quantity-control">
+                        <button onclick="changeQuantity(${index}, -1)">−</button>
+                        <span>${product.quantity}</span>
+                        <button onclick="changeQuantity(${index}, 1)">+</button>
+                    </div>
+                </div>
+            </div>
+        `;
+    }).join("");
+
+    totalElement.textContent = "Total : " + total.toFixed(3) + " TND";
+}
+
+// Fonction pour changer la quantité
+function changeQuantity(index, delta) {
+    cart[index].quantity += delta;
+    if (cart[index].quantity < 1) {
+        cart.splice(index, 1); // Supprimer si quantité <1
+    }
+    localStorage.setItem("cart", JSON.stringify(cart));
+    renderCart();
+}
+
+
+
+// Initialisation
+renderCart();
+document.getElementById("estimatedTotal").textContent =
+    "$" + total.toFixed(2) + " USD";
+
+let freeShipping = 50;
+let remaining = freeShipping - total;
+let msg = document.getElementById("freeShippingMsg");
+
+if (remaining > 0) {
+    msg.textContent = "Spend $" + remaining.toFixed(2) + " more and get free shipping!";
+} else {
+    msg.textContent = "🎉 You got free shipping!";
+}
+
+</script>
+
+   <br><br> <br><br>
+         <section class="newsletter">
+    <h2>SIGN UP FOR UPDATES AND LATEST DROPS</h2>
+    <p>Plus be the first to know about new products launches, giveaways, and events. Unsubscribe anytime.</p>
+
+    <form class="newsletter-form">
+        <span class="icon-left"><i class="fa fa-envelope"></i> </span>
+        <input type="email" placeholder="Your email" required>
+        <button type="submit" class="send-btn">→</button>
+    </form>
+</section>
+ <footer class="section-p1"> 
+        <div class="col">
+            <img src="F (1).png" width="200" height="200">
+            <p> hello@isfambbeauty.com </p>
+            
+                <div class="icon">
+                    <i class="fab fa-instagram"></i>  |         
+                    <i class="fab fa-tiktok"></i>        
+                    
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <h4> about</h4>
+            <a href="#"> about us </a>
+            <a href="#"> delevery information </a>
+            <a href="#"> privacy policy</a>
+            <a href="#"> terms and conditions </a>
+            <a href="#"> contact us </a>
+        </div>
+          <div class="col">
+            <h4> my account</h4>
+            <a href="#"> sign in </a>
+            <a href="#"> view cart </a>
+            <a href="#"> pmy wishlist</a>
+            <a href="#"> track my order </a>
+            <a href="#">help </a>
+
+
+           <button id="backToTop" class="back-to-top">↑</button>
+
+    <div class="footer-bottom">
+        <p>Copyright © 2025 - Isfamb Beauty And Cosmetics </p>
+        <a href="#" class="scroll-top">↑</a>
+    </div>
+
+</body>
+
+</html>

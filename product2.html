@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Checkout | ISFAMB Beauty</title>
+
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+<link rel="stylesheet" href="style.css">
+<body>
+
+<!-- ===== TOP BANNER ===== -->
+<div class="top-banner">
+    <p>FREE SHIPPING ON ORDERS OVER 75$ </p>
+    <p>FREE SHIPPING ON ORDERS OVER 75$ </p>
+    <p>FREE SHIPPING ON ORDERS OVER 75$ </p>
+</div>
+
+<!-- ===== HEADER ===== -->
+<section id="header">
+  <div>
+    <ul class="left">
+      <li><a href="index.html" class="active">HOME</a></li>
+      <li><a href="shopall.html">SHOP ALL</a></li>
+      <li><a href="story.html">STORY</a></li>
+    </ul>
+  </div>
+  <div class="logo">ISFAMB</div>
+  <div>
+    <ul class="right">
+      <li class="language-dropdown">
+        <a href="#" class="lang-icon"><i class="fas fa-globe"></i></a>
+        <ul class="lang-menu">
+          <li><a href="en/index.html">English</a></li>
+          <li><a href="ar/index.html">العربية</a></li>
+        </ul>
+      </li>
+      <li><a id="searchIcon"><i class="fas fa-search"></i></a></li>
+      <li><a href="login.html"><i class="fas fa-user"></i></a></li>
+      <li><a href="#" id="cartIcon"><i class="fas fa-shopping-cart"></i></a></li>
+    </ul>
+  </div>
+  <li style="position: relative;">
+    <a href="#" id="cartIcon">
+      <span id="cartCount">0</span>
+    </a>
+  </li>
+</section>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #fff;
+}
+
+.product-page {
+    display: flex;
+    gap: 50px;
+    padding: 60px 8%;
+}
+
+/* ===== LEFT SIDE ===== */
+.product-info {
+    width: 50%;
+}
+
+.brand {
+    color: #777;
+    font-size: 14px;
+    margin-bottom: 5px;
+}
+
+.product-info h1 {
+    font-size: 30px;
+    margin: 10px 0;
+}
+
+.price {
+    font-size: 22px;
+    font-weight: bold;
+    margin: 15px 0;
+}
+
+.stock {
+    color: green;
+    font-weight: bold;
+    margin-bottom: 15px;
+}
+
+.description {
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.rating {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 15px;
+}
+
+.rating i {
+    color: gold;
+}
+
+.rating span {
+    color: #888;
+    font-size: 14px;
+}
+
+/* Buttons */
+.actions button {
+    width: 100%;
+    padding: 14px;
+    margin-bottom: 12px;
+    font-size: 16px;
+    border-radius: 6px;
+    cursor: pointer;
+}
+
+.add-cart {
+    border: 1px solid #000;
+    background: #fff;
+}
+
+.buy-now {
+    background: #000;
+    color: #fff;
+    border: none;
+}
+
+/* ===== RIGHT SIDE ===== */
+.product-images {
+    width: 50%;
+}
+
+.main-img {
+    width: 100%;
+    border-radius: 10px;
+    cursor: zoom-in;
+}
+
+.thumbnails {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.thumbnails img {
+    width: 80px;
+    border-radius: 6px;
+    cursor: pointer;
+    border: 1px solid #ddd;
+}
+
+/* ===== REVIEWS ===== */
+.reviews {
+    padding: 50px 8%;
+    border-top: 1px solid #eee;
+}
+
+.reviews-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.reviews-header button {
+    padding: 8px 15px;
+    border: 1px solid #000;
+    background: #fff;
+    cursor: pointer;
+}
+
+.review {
+    margin-top: 25px;
+}
+
+.review .stars i {
+    color: gold;
+}
+
+.review p {
+    color: #555;
+}
+
+.review-images img {
+    width: 70px;
+    border-radius: 6px;
+    margin-right: 8px;
+    margin-top: 8px;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ===== PRODUCT ===== -->
+<div class="product-page">
+
+    <!-- LEFT -->
+    <div class="product-info">
+        <div class="brand">ISFAMBBEAUTY</div>
+        <h1>orange (oil)</h1>
+
+        <div class="rating">
+            <div>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star"></i><i class="fas fa-star"></i>
+                <i class="fas fa-star-half-alt"></i>
+            </div>
+            <strong>4.1</strong>
+            <span>(201 reviews)</span>
+        </div>
+
+        <div class="price">47.000dt</div>
+        <div class="stock">In stock</div>
+
+        <p class="description">
+             Enriched with sweet orange essential oil and olive oil to deeply nourish, protect, and soften the skin while leaving a fresh, natural scent.
+        </p>
+
+        <div class="actions">
+            <button class="normal1" 
+        onclick="addToCartAndGoToCart('red berries (lip scrub)', 67.000, 'téléchargement (18).jpeg')">
+        Add To Cart
+    </button>
+            <button class="buy-now">Buy it now</button>
+        </div>
+    </div>
+
+    <!-- RIGHT -->
+    <div class="product-images">
+        <img src="Orange Oil.jpeg" class="main-img" id="mainImage">
+
+        <div class="thumbnails">
+            <img src="Clear and healthy skin _ korean glass skin.jpeg" onclick="changeImage(this.src)">
+            <img src="Scrub Me Good _ Moisturizers.jpeg" onclick="changeImage(this.src)">
+        </div>
+    </div>
+
+</div>
+
+<!-- ===== REVIEWS ===== -->
+<div class="reviews">
+
+    <div class="reviews-header">
+        <h2>Customer Reviews</h2>
+        <button>Write a review</button>
+    </div>
+
+    <div class="review">
+        <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+            <i class="fas fa-star"></i>
+        </div>
+        <p><strong>Snajla M.</strong></p>
+        <p>Very nourishing and not sticky at all. Perfect for daily use.</p>
+        <div class="review-images">
+            <img src="téléchargement (38).jpeg">
+            <img src="téléchargement (39).jpeg">
+        </div>
+    </div>
+
+    <div class="review">
+        <div class="stars">
+            <i class="fas fa-star"></i><i class="fas fa-star"></i>
+        </div>
+        <p><strong>sara wa.</strong></p>
+        <p>The scent is nice, but I expected more hydration. It’s okay, but not amazing.</p>
+    </div>
+
+</div>
+
+<script>
+function changeImage(src) {
+    document.getElementById("mainImage").src = src;
+}
+function addToCartAndGoToCart(name, price, image) {
+    // Récupère le panier existant ou crée un nouveau
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+    // Vérifie si le produit est déjà dans le panier
+    let existingProduct = cart.find(p => p.name === name);
+    if (existingProduct) {
+        existingProduct.quantity += 1; // augmente la quantité si déjà présent
+    } else {
+        cart.push({ name: name, price: price, image: image, quantity: 1 });
+    }
+
+    // Sauvegarde le panier dans localStorage
+    localStorage.setItem("cart", JSON.stringify(cart));
+
+    // Redirige vers cart.html
+    window.location.href = "cart.html";
+}
+
+</script>
+
+</body>
+</html>
+
+
+<section class="newsletter">
+    <h2>SIGN UP FOR UPDATES AND LATEST DROPS</h2>
+    <p>Plus be the first to know about new products launches, giveaways, and events. Unsubscribe anytime.</p>
+
+    <form class="newsletter-form">
+        <span class="icon-left"><i class="fa fa-envelope"></i> </span>
+        <input type="email" placeholder="Your email" required>
+        <button type="submit" class="send-btn">→</button>
+    </form>
+</section>
+
+<footer class="section-p1"> 
+    <div class="col">
+        <img src="F (1).png" width="200" height="200">
+        <p>hello@isfambbeauty.com</p>
+        <div class="icon">
+            <i class="fab fa-instagram"></i> |         
+            <i class="fab fa-tiktok"></i>        
+        </div>
+    </div>
+    <div class="col">
+        <h4>about</h4>
+        <a href="#">about us</a>
+        <a href="#">delivery information</a>
+        <a href="#">privacy policy</a>
+        <a href="#">terms and conditions</a>
+        <a href="#">contact us</a>
+    </div>
+    <div class="col">
+        <h4>my account</h4>
+        <a href="#">sign in</a>
+        <a href="#">view cart</a>
+        <a href="#">my wishlist</a>
+        <a href="#">track my order</a>
+        <a href="#">help</a>
+        <a href="#" class="back-to-top">⬆</a>
+    </div>
+    <div class="footer-bottom">
+        <p>Copyright © 2025 - Isfamb Beauty And Cosmetics</p>
+        <a href="#" class="scroll-top">↑</a>
+    </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard | Orders</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f9;
+    margin: 0;
+    padding: 30px;
+}
+
+h1 {
+    margin-bottom: 20px;
+}
+
+/* ===== CONTROLS ===== */
+.controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 15px;
+}
+
+input, select {
+    padding: 8px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+/* ===== TABLE ===== */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+th, td {
+    padding: 12px;
+    text-align: center;
+}
+
+th {
+    background: #000;
+    color: #fff;
+}
+
+tr:nth-child(even) {
+    background: #f9f9f9;
+}
+
+/* ===== STATUS BADGES ===== */
+.status {
+    padding: 6px 12px;
+    border-radius: 20px;
+    color: #fff;
+    font-size: 13px;
+}
+
+.accepted { background: #28a745; }
+.waiting { background: #ffc107; color: #000; }
+.refused { background: #dc3545; }
+
+/* ===== BUTTONS ===== */
+.action-btn {
+    padding: 6px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 2px;
+}
+
+.btn-accept { background: #28a745; color: #fff; }
+.btn-wait { background: #ffc107; }
+.btn-refuse { background: #dc3545; color: #fff; }
+
+.action-btn i {
+    pointer-events: none;
+}
+.export-btn{
+  background:#e91e63;
+  color:#fff;
+  padding:10px 15px;
+  border:none;
+  border-radius:6px;
+  cursor:pointer;
+  margin-bottom:15px;
+}
+.export-btn:hover{
+  opacity:0.9;
+}
+.chart-box{
+  background:#fff;
+  padding:20px;
+  border-radius:10px;
+  margin-bottom:20px;
+}
+
+
+</style>
+</head>
+
+<body>
+
+<h1>📦 Orders Dashboard Isfamb</h1>
+
+<!-- ===== CONTROLS ===== -->
+<div class="controls">
+    <input type="text" id="searchInput" placeholder="Search customer...">
+    <select id="filterStatus">
+        <option value="all">All Status</option>
+        <option value="Accepted">Accepted</option>
+        <option value="Waiting">Waiting</option>
+        <option value="Refused">Refused</option>
+    </select>
+</div>
+
+<!-- ===== TABLE ===== -->
+<table id="ordersTable">
+<thead>
+<tr>
+    <th>#</th>
+    <th>Customer</th>
+    <th>Product</th>
+    <th>Total</th>
+    <th>Payment</th>
+    <th>Status</th>
+    <th>Actions</th>
+</tr>
+</thead>
+
+<tbody>
+<tr>
+    <td>1</td>
+    <td>Sarah K.</td>
+    <td>Red Berries Lip Balm</td>
+    <td>22.000</td>
+    <td>COD</td>
+    <td><span class="status waiting">Waiting</span></td>
+    <td>
+        <button class="action-btn btn-accept" onclick="setStatus(this,'Accepted')"><i class="fas fa-check"></i></button>
+        <button class="action-btn btn-wait" onclick="setStatus(this,'Waiting')"><i class="fas fa-clock"></i></button>
+        <button class="action-btn btn-refuse" onclick="setStatus(this,'Refused')"><i class="fas fa-times"></i></button>
+    </td>
+</tr>
+
+<tr>
+    <td>2</td>
+    <td>Emma L.</td>
+    <td>Orange & Olive Lip Balm</td>
+    <td>24.000</td>
+    <td>MontyPay</td>
+    <td><span class="status accepted">Accepted</span></td>
+    <td>
+        <button class="action-btn btn-accept" onclick="setStatus(this,'Accepted')"><i class="fas fa-check"></i></button>
+        <button class="action-btn btn-wait" onclick="setStatus(this,'Waiting')"><i class="fas fa-clock"></i></button>
+        <button class="action-btn btn-refuse" onclick="setStatus(this,'Refused')"><i class="fas fa-times"></i></button>
+    </td>
+</tr>
+
+<tr>
+    <td>3</td>
+    <td>Nour A.</td>
+    <td>Lsoap cocoa bean</td>
+    <td>39.000</td>
+    <td>COD</td>
+    <td><span class="status refused">Refused</span></td>
+    <td>
+        <button class="action-btn btn-accept" onclick="setStatus(this,'Accepted')"><i class="fas fa-check"></i></button>
+        <button class="action-btn btn-wait" onclick="setStatus(this,'Waiting')"><i class="fas fa-clock"></i></button>
+        <button class="action-btn btn-refuse" onclick="setStatus(this,'Refused')"><i class="fas fa-times"></i></button>
+    </td>
+</tr>
+</tbody>
+<tbody>
+
+<tr>
+<td>1</td>
+<td>Sarah K.</td>
+<td>Red Berries Lip Balm</td>
+<td>22.000</td>
+<td>COD</td>
+<td><span class="status waiting">Waiting</span></td>
+<td>
+<button class="action-btn btn-accept" onclick="setStatus(this,'Accepted')">✔</button>
+<button class="action-btn btn-wait" onclick="setStatus(this,'Waiting')">⏳</button>
+<button class="action-btn btn-refuse" onclick="setStatus(this,'Refused')">✖</button>
+</td>
+</tr>
+
+<tr>
+<td>2</td>
+<td>Emma L.</td>
+<td>Orange & Olive Lip Balm</td>
+<td>34.000</td>
+<td>MontyPay</td>
+<td><span class="status accepted">Accepted</span></td>
+<td>
+<button class="action-btn btn-accept" onclick="setStatus(this,'Accepted')">✔</button>
+<button class="action-btn btn-wait" onclick="setStatus(this,'Waiting')">⏳</button>
+<button class="action-btn btn-refuse" onclick="setStatus(this,'Refused')">✖</button>
+</td>
+</tr>
+
+<tr>
+<td>3</td>
+<td>Nour A.</td>
+<td>cocunat (hydrating)</td>
+<td>39.000</td>
+<td>COD</td>
+<td><span class="status refused">Refused</span></td>
+<td>
+<button class="action-btn btn-accept" onclick="setStatus(this,'Accepted')">✔</button>
+<button class="action-btn btn-wait" onclick="setStatus(this,'Waiting')">⏳</button>
+<button class="action-btn btn-refuse" onclick="setStatus(this,'Refused')">✖</button>
+</td>
+</tr>
+
+<tr>
+<td>4</td>
+<td>Yasmine B.</td>
+<td>Shea Butter Lip Balm</td>
+<td>30.000</td>
+<td>COD</td>
+<td><span class="status waiting">Waiting</span></td>
+<td>
+<button class="action-btn btn-accept" onclick="setStatus(this,'Accepted')">✔</button>
+<button class="action-btn btn-wait" onclick="setStatus(this,'Waiting')">⏳</button>
+<button class="action-btn btn-refuse" onclick="setStatus(this,'Refused')">✖</button>
+</td>
+</tr>
+
+<tr>
+<td>5</td>
+<td>Ahmed R.</td>
+<td>Vitamin C Face Serum</td>
+<td>29.000</td>
+<td>MontyPay</td>
+<td><span class="status accepted">Accepted</span></td>
+<td>
+<button class="action-btn btn-accept" onclick="setStatus(this,'Accepted')">✔</button>
+<button class="action-btn btn-wait" onclick="setStatus(this,'Waiting')">⏳</button>
+<button class="action-btn btn-refuse" onclick="setStatus(this,'Refused')">✖</button>
+</td>
+</tr>
+
+<tr>
+<td>6</td>
+<td>Fatma H.</td>
+<td>Olive Oil Soap</td>
+<td>80.000</td>
+<td>COD</td>
+<td><span class="status waiting">Waiting</span></td>
+<td>
+<button class="action-btn btn-accept" onclick="setStatus(this,'Accepted')">✔</button>
+<button class="action-btn btn-wait" onclick="setStatus(this,'Waiting')">⏳</button>
+<button class="action-btn btn-refuse" onclick="setStatus(this,'Refused')">✖</button>
+</td>
+</tr>
+
+<tr>
+<td>7</td>
+<td>Mohamed S.</td>
+<td>peach (body scrub)</td>
+<td>22.000</td>
+<td>MontyPay</td>
+<td><span class="status accepted">Accepted</span></td>
+<td>
+<button class="action-btn btn-accept" onclick="setStatus(this,'Accepted')">✔</button>
+<button class="action-btn btn-wait" onclick="setStatus(this,'Waiting')">⏳</button>
+<button class="action-btn btn-refuse" onclick="setStatus(this,'Refused')">✖</button>
+</td>
+</tr>
+
+<tr>
+<td>8</td>
+<td>Rim M.</td>
+<td>grapefruit (lip scrub)</td>
+<td>21.000dt</td>
+<td>COD</td>
+<td><span class="status refused">Refused</span></td>
+<td>
+<button class="action-btn btn-accept" onclick="setStatus(this,'Accepted')">✔</button>
+<button class="action-btn btn-wait" onclick="setStatus(this,'Waiting')">⏳</button>
+<button class="action-btn btn-refuse" onclick="setStatus(this,'Refused')">✖</button>
+</td>
+</tr>
+
+<tr>
+<td>9</td>
+<td>Houssem D.</td>
+<td>Aloe Vera Gel</td>
+<td>$11</td>
+<td>COD</td>
+<td><span class="status waiting">Waiting</span></td>
+<td>
+<button class="action-btn btn-accept" onclick="setStatus(this,'Accepted')">✔</button>
+<button class="action-btn btn-wait" onclick="setStatus(this,'Waiting')">⏳</button>
+<button class="action-btn btn-refuse" onclick="setStatus(this,'Refused')">✖</button>
+</td>
+</tr>
+
+<tr>
+<td>10</td>
+<td>Ines Z.</td>
+<td>Luxury Face Cream</td>
+<td>$45</td>
+<td>MontyPay</td>
+<td><span class="status accepted">Accepted</span></td>
+<td>
+<button class="action-btn btn-accept" onclick="setStatus(this,'Accepted')">✔</button>
+<button class="action-btn btn-wait" onclick="setStatus(this,'Waiting')">⏳</button>
+<button class="action-btn btn-refuse" onclick="setStatus(this,'Refused')">✖</button>
+</td>
+</tr>
+
+</tbody>
+
+</table>
+<button class="export-btn" onclick="exportPDF()">Export PDF</button>
+
+<div class="chart-box">
+  <canvas id="ordersChart"></canvas>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+function setStatus(btn, status) {
+    const statusCell = btn.closest("tr").querySelector(".status");
+    statusCell.textContent = status;
+
+    statusCell.className = "status";
+    if (status === "Accepted") statusCell.classList.add("accepted");
+    if (status === "Waiting") statusCell.classList.add("waiting");
+    if (status === "Refused") statusCell.classList.add("refused");
+}
+
+/* Search */
+document.getElementById("searchInput").addEventListener("keyup", function() {
+    let value = this.value.toLowerCase();
+    document.querySelectorAll("#ordersTable tbody tr").forEach(row => {
+        row.style.display = row.innerText.toLowerCase().includes(value) ? "" : "none";
+    });
+});
+
+/* Filter */
+document.getElementById("filterStatus").addEventListener("change", function() {
+    let filter = this.value;
+    document.querySelectorAll("#ordersTable tbody tr").forEach(row => {
+        let status = row.querySelector(".status").innerText;
+        row.style.display = (filter === "all" || status === filter) ? "" : "none";
+    });
+});
+
+function exportPDF(){
+  const { jsPDF } = window.jspdf;
+  const doc = new jsPDF();
+
+  doc.text("Orders Report", 14, 15);
+
+  let y = 25;
+  document.querySelectorAll("tbody tr").forEach((row,index)=>{
+    const cols = row.querySelectorAll("td");
+    let text = `${index+1} | ${cols[1].innerText} | ${cols[2].innerText} | ${cols[4].innerText} | ${cols[5].innerText}`;
+    doc.text(text, 14, y);
+    y += 8;
+  });
+
+  doc.save("orders.pdf");
+}
+
+
+</script>
+<script>
+function countStatus(status){
+  return document.querySelectorAll(".status."+status).length;
+}
+
+const data = {
+  labels: ['Accepted','Waiting','Refused'],
+  datasets: [{
+    label: 'Orders',
+    data: [
+      countStatus('accepted'),
+      countStatus('waiting'),
+      countStatus('refused')
+    ],
+    backgroundColor: ['#4CAF50','#FFC107','#F44336']
+  }]
+};
+
+new Chart(document.getElementById('ordersChart'),{
+  type:'bar',
+  data:data
+});
+</script>
+
+</body>
+</html>

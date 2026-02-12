@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop All</title>
+  <link rel="stylesheet" href="style.css"> <!-- si tu as un fichier CSS -->
+  <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+</head>
+<body>
+    <div class="top-banner">
+    <p>FREE SHIPPING ON ORDERS OVER 75$ </p>
+    <p>FREE SHIPPING ON ORDERS OVER 75$ </p>
+    <p>FREE SHIPPING ON ORDERS OVER 75$ </p>
+    <p>FREE SHIPPING ON ORDERS OVER 75$ </p>
+  </div>
+  <header>
+    <!-- tu peux copier le menu ici aussi -->
+    <section id="header">
+  <div>
+    <ul class="left">
+      <li><a href="index.html" >HOME</a></li>
+      <li><a href="shopall.html" >SHOP ALL</a></li>
+      <li><a href="story.html" class="active">STORY</a></li>
+    </ul>
+  </div>
+       <div class="logo">ISFAMB</div>       
+         <div>
+            <ul class="right" >
+                <li class="language-dropdown"> <a href="#"class="lang-icon" ><i class="fas fa-globe"></i></a>   <ul class="lang-menu">
+        <li><a href="en/index.html">English</a></li>
+            <li><a href="ar/index.html">العربية</a></li>
+             </ul>
+            </li>
+                </li>
+                <li> <a id="searchIcon"><i class="fas fa-search"></i></a></li>
+                <li> <a href="login.html"> <i class="fas fa-user"></i></a></li>
+                <li> <a  href="#" id="cartIcon"><i class="fas fa-shopping-cart"></i></a></li>
+            </ul> 
+    
+
+        </div>
+          
+
+        
+      <li style="position: relative;">
+  <a href="#" id="cartIcon">
+    
+    <span id="cartCount">0</span> <!-- badge -->
+  </a>
+</li>
+    </section>
+    <div id="searchBar" class="search-bar">
+  <p class="search-title">What are you looking for?</p>
+
+  <div class="search-input-box">
+    <i class="fas fa-search search-input-icon"></i>
+    <input type="text" id="searchInput" placeholder="Search product..." />
+  </div>
+
+  <ul id="searchResults" class="search-results"></ul>
+</div>
+
+<!-- OFF-CANVAS CART -->
+<div id="miniCart">
+  <div class="cart-header">
+    <h3>Your Cart</h3>
+    <span id="closeCart">&times;</span>
+  </div>
+
+  <div class="cart-content">
+    <img src="téléchargement (29).jpeg" alt="Cart Image" class="cart-image">
+    <p>No products in the cart</p>
+    <a href="shopall.html" class="shop-btn">Shop our products</a>
+  </div>
+</div>
+
+<!-- Overlay -->
+<div id="cartOverlay"></div>
+    
+    </section>
+</section>
+<section id="banner" class="banner">
+    <h1> OUR STORY</h1>
+        <h4> Welcome to ISFAMB beauty, your go-to for fun, vibrant pruduct that's kind to both your skin and the planet. Our journey began in Italy as a passion project, fueled by a love for beauty and a desire to make everyone feel beautiful and confident. </h4>
+       </section>
+       <img src="isfamb (2).png"  width="100%" height="600px">
+        </section>
+       <br><br> <br><br>
+       <section class="newsletter">
+    <h2>SIGN UP FOR UPDATES AND LATEST DROPS</h2>
+    <p>Plus be the first to know about new products launches, giveaways, and events. Unsubscribe anytime.</p>
+
+    <form class="newsletter-form">
+        <span class="icon-left"><i class="fa fa-envelope"></i> </span>
+        <input type="email" placeholder="Your email" required>
+        <button type="submit" class="send-btn">→</button>
+    </form>
+</section>
+ <footer class="section-p1"> 
+        <div class="col">
+            <img src="F (1).png" width="200" height="200">
+            <p> hello@isfambbeauty.com </p>
+            
+                <div class="icon">
+                    <i class="fab fa-instagram"></i>  |         
+                    <i class="fab fa-tiktok"></i>        
+                    
+                </div>
+            </div>
+        </div>
+        <div class="col">
+            <h4> about</h4>
+            <a href="#"> about us </a>
+            <a href="#"> delevery information </a>
+            <a href="#"> privacy policy</a>
+            <a href="#"> terms and conditions </a>
+            <a href="#"> contact us </a>
+        </div>
+          <div class="col">
+            <h4> my account</h4>
+            <a href="#"> sign in </a>
+            <a href="#"> view cart </a>
+            <a href="#"> pmy wishlist</a>
+            <a href="#"> track my order </a>
+            <a href="#">help </a>
+
+
+            <a href=" ," class="back-to-top">⬆</a>
+
+<!-- en haut de ta page -->
+<div id="top"></div>
+
+    <div class="footer-bottom">
+        <p>Copyright © 2025 - Isfamb Beauty And Cosmetics </p>
+        <a href="#" class="scroll-top">↑</a>
+    </div>
+<a href="#" class="back-to-top">⬆</a>
+<a href="#" class="back-to-top">⬆</a>
+<script>
+const backToTop = document.getElementById("backToTop");
+
+window.addEventListener("scroll", () => {
+  const scrollY = window.scrollY;
+  const scrollHeight = document.documentElement.scrollHeight - window.innerHeight;
+
+  // Afficher le bouton après 300px
+  if (scrollY > 300) {
+    backToTop.classList.add("show");
+  } else {
+    backToTop.classList.remove("show");
+  }
+
+  // Flèche un peu décolorée
+  if (scrollY > 300 && scrollY < scrollHeight - 100) {
+    backToTop.classList.add("scrolled");
+    backToTop.classList.remove("end");
+  }
+
+  // Flèche totalement grise en bas
+  if (scrollY >= scrollHeight - 100) {
+    backToTop.classList.add("end");
+    backToTop.classList.remove("scrolled");
+  }
+});
+
+// Scroll doux vers le haut
+backToTop.addEventListener("click", () => {
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
+});
+</script>
+<script>
+const searchIcon = document.getElementById("searchIcon");
+const searchBar = document.getElementById("searchBar");
+
+// ouvrir / fermer search bar
+searchIcon.addEventListener("click", (e) => {
+  e.stopPropagation();
+  searchBar.classList.toggle("active");
+});
+
+// fermer si clic ailleurs
+document.addEventListener("click", (e) => {
+  if (!searchBar.contains(e.target) && !searchIcon.contains(e.target)) {
+    searchBar.classList.remove("active");
+  }
+});
+</script>
+
+<script>
+const cartIcon = document.getElementById("cartIcon");
+const miniCart = document.getElementById("miniCart");
+const cartOverlay = document.getElementById("cartOverlay");
+const closeCart = document.getElementById("closeCart");
+
+// Ouvrir le mini
+
+// Ouvrir le mini-cart
+cartIcon.addEventListener("click", (e) => {
+  e.preventDefault();
+  miniCart.classList.add("active");
+  cartOverlay.classList.add("active");
+});
+
+// Fermer par bouton X
+closeCart.addEventListener("click", () => {
+  closeMiniCart();
+});
+
+// Fermer par clic sur overlay
+cartOverlay.addEventListener("click", () => {
+  closeMiniCart();
+});
+
+// ➤ Fermer si clic en dehors du mini-cart
+document.addEventListener("click", (e) => {
+  if (
+    miniCart.classList.contains("active") &&
+    !miniCart.contains(e.target) &&
+    !cartIcon.contains(e.target)
+  ) {
+    closeMiniCart();
+  }
+});
+
+// Fonction pour fermer
+function closeMiniCart() {
+  miniCart.classList.remove("active");
+  cartOverlay.classList.remove("active");
+}
+</script>
+
+<script>
+const langIcon = document.querySelector(".lang-icon");
+const langMenu = document.querySelector(".lang-menu");
+
+// ouvrir / fermer en cliquant sur l'icone
+langIcon.addEventListener("click", function(e) {
+    e.preventDefault();
+    langMenu.classList.toggle("show");
+});
+
+// fermer si on clique en dehors
+document.addEventListener("click", function(e) {
+    if (!langMenu.contains(e.target) && !langIcon.contains(e.target)) {
+        langMenu.classList.remove("show");
+    }
+});
+</script>
+<script>
+const searchIcon = document.getElementById("searchIcon");
+const searchBar = document.getElementById("searchBar");
+const searchInput = document.getElementById("searchInput");
+const searchResults = document.getElementById("searchResults");
+
+// Ouvrir / fermer
+searchIcon.addEventListener("click", (e) => {
+  e.stopPropagation();
+  searchBar.classList.toggle("active");
+  searchInput.focus();
+});
+
+// Fermer en cliquant ailleurs
+document.addEventListener("click", (e) => {
+  if (!searchBar.contains(e.target) && !searchIcon.contains(e.target)) {
+    searchBar.classList.remove("active");
+  }
+});
+
+// Liste produit pour test
+const products = [
+  "scrub",
+  "soap",
+  "oil",
+  "lip scrub",
+  "body scrub ",
+  "red berries",
+  "tea tree",
+  "ginger",
+  "almond",
+  "orange"
+];
+
+// Filtrage en temps réel
+searchInput.addEventListener("keyup", () => {
+  const query = searchInput.value.toLowerCase();
+  searchResults.innerHTML = "";
+
+  if (query.length === 0) {
+    searchResults.style.display = "none";
+    return;
+  }
+
+  const filtered = products.filter(item =>
+    item.toLowerCase().includes(query)
+  );
+
+  filtered.forEach(item => {
+    const li = document.createElement("li");
+    li.textContent = item;
+    searchResults.appendChild(li);
+  });
+
+  searchResults.style.display = filtered.length ? "block" : "none";
+});
+</script>
+  </header>
